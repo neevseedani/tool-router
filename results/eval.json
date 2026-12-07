@@ -1,0 +1,103 @@
+{
+  "machine": "Darwin arm64",
+  "catalog_size": 120,
+  "n_turns": 40,
+  "summaries": [
+    {
+      "router": "baseline_all",
+      "n_turns": 40,
+      "mean_recall": 1.0,
+      "hit_rate": 1.0,
+      "mean_tools": 120.0,
+      "mean_prompt_tokens": 4907.0,
+      "token_savings_vs_baseline": 0.0,
+      "tools_savings_vs_baseline": 0.0,
+      "mean_route_ms": 0.0005030749889556319,
+      "machine": "Darwin arm64"
+    },
+    {
+      "router": "topk_k1",
+      "n_turns": 40,
+      "mean_recall": 0.8625,
+      "hit_rate": 0.875,
+      "mean_tools": 1.0,
+      "mean_prompt_tokens": 40.8,
+      "token_savings_vs_baseline": 0.9916853474628082,
+      "tools_savings_vs_baseline": 0.9916666666666667,
+      "mean_route_ms": 0.04032392498629633,
+      "machine": "Darwin arm64"
+    },
+    {
+      "router": "topk_k3",
+      "n_turns": 40,
+      "mean_recall": 0.9375,
+      "hit_rate": 0.95,
+      "mean_tools": 3.0,
+      "mean_prompt_tokens": 123.45,
+      "token_savings_vs_baseline": 0.974842062359894,
+      "tools_savings_vs_baseline": 0.975,
+      "mean_route_ms": 0.031967624818207696,
+      "machine": "Darwin arm64"
+    },
+    {
+      "router": "topk_k5",
+      "n_turns": 40,
+      "mean_recall": 0.9875,
+      "hit_rate": 1.0,
+      "mean_tools": 5.0,
+      "mean_prompt_tokens": 206.15,
+      "token_savings_vs_baseline": 0.9579885877318117,
+      "tools_savings_vs_baseline": 0.9583333333333334,
+      "mean_route_ms": 0.031411449981533224,
+      "machine": "Darwin arm64"
+    },
+    {
+      "router": "topk_k8",
+      "n_turns": 40,
+      "mean_recall": 0.9875,
+      "hit_rate": 1.0,
+      "mean_tools": 8.0,
+      "mean_prompt_tokens": 329.525,
+      "token_savings_vs_baseline": 0.932845934379458,
+      "tools_savings_vs_baseline": 0.9333333333333333,
+      "mean_route_ms": 0.030723899817530764,
+      "machine": "Darwin arm64"
+    },
+    {
+      "router": "topk_k12",
+      "n_turns": 40,
+      "mean_recall": 0.9875,
+      "hit_rate": 1.0,
+      "mean_tools": 12.0,
+      "mean_prompt_tokens": 492.275,
+      "token_savings_vs_baseline": 0.8996790299572041,
+      "tools_savings_vs_baseline": 0.9,
+      "mean_route_ms": 0.032841599750099704,
+      "machine": "Darwin arm64"
+    },
+    {
+      "router": "topk_k20",
+      "n_turns": 40,
+      "mean_recall": 1.0,
+      "hit_rate": 1.0,
+      "mean_tools": 20.0,
+      "mean_prompt_tokens": 821.975,
+      "token_savings_vs_baseline": 0.8324893009985734,
+      "tools_savings_vs_baseline": 0.8333333333333334,
+      "mean_route_ms": 0.03248647544751293,
+      "machine": "Darwin arm64"
+    },
+    {
+      "router": "topk_k40",
+      "n_turns": 40,
+      "mean_recall": 1.0,
+      "hit_rate": 1.0,
+      "mean_tools": 40.0,
+      "mean_prompt_tokens": 1639.7,
+      "token_savings_vs_baseline": 0.6658447116364378,
+      "tools_savings_vs_baseline": 0.6666666666666666,
+      "mean_route_ms": 0.03746252496057423,
+      "machine": "Darwin arm64"
+    }
+  ]
+}

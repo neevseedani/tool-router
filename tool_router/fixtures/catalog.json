@@ -1,0 +1,2266 @@
+{
+  "tools": [
+    {
+      "name": "read_file",
+      "description": "Read the contents of a file at a path.",
+      "domain": "fs",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      },
+      "aliases": [
+        "open file",
+        "show file contents",
+        "read README"
+      ]
+    },
+    {
+      "name": "write_file",
+      "description": "Write text content to a file path.",
+      "domain": "fs",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      },
+      "aliases": [
+        "save file",
+        "create file with content",
+        "write string into"
+      ]
+    },
+    {
+      "name": "list_dir",
+      "description": "List files and directories under a path.",
+      "domain": "fs",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      },
+      "aliases": [
+        "list directory",
+        "list folder",
+        "list everything under"
+      ]
+    },
+    {
+      "name": "delete_file",
+      "description": "Delete a file at a path.",
+      "domain": "fs",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      },
+      "aliases": [
+        "remove file",
+        "delete temporary file"
+      ]
+    },
+    {
+      "name": "move_file",
+      "description": "Move or rename a file.",
+      "domain": "fs",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "src": {
+            "type": "string"
+          },
+          "dst": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "src"
+        ]
+      }
+    },
+    {
+      "name": "copy_file",
+      "description": "Copy a file to a new path.",
+      "domain": "fs",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "src": {
+            "type": "string"
+          },
+          "dst": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "src"
+        ]
+      }
+    },
+    {
+      "name": "file_info",
+      "description": "Get size and modified time for a file.",
+      "domain": "fs",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      }
+    },
+    {
+      "name": "search_files",
+      "description": "Search filenames under a directory by glob.",
+      "domain": "fs",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "root": {
+            "type": "string"
+          },
+          "pattern": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "root"
+        ]
+      }
+    },
+    {
+      "name": "make_dir",
+      "description": "Create a directory, optionally recursive.",
+      "domain": "fs",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "recursive": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      }
+    },
+    {
+      "name": "read_bytes",
+      "description": "Read a byte range from a binary file.",
+      "domain": "fs",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "offset": {
+            "type": "integer"
+          },
+          "length": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      }
+    },
+    {
+      "name": "git_status",
+      "description": "Show working tree status.",
+      "domain": "git",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      },
+      "aliases": [
+        "git status",
+        "working tree status"
+      ]
+    },
+    {
+      "name": "git_diff",
+      "description": "Show unstaged or staged diffs.",
+      "domain": "git",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "staged": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "staged"
+        ]
+      },
+      "aliases": [
+        "what changed",
+        "show diff",
+        "unstaged changes",
+        "working tree changes"
+      ]
+    },
+    {
+      "name": "git_log",
+      "description": "Show recent commit history.",
+      "domain": "git",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "n": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "n"
+        ]
+      }
+    },
+    {
+      "name": "git_commit",
+      "description": "Create a commit with a message.",
+      "domain": "git",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "message"
+        ]
+      },
+      "aliases": [
+        "create commit",
+        "commit changes",
+        "git commit"
+      ]
+    },
+    {
+      "name": "git_branch",
+      "description": "List or create branches.",
+      "domain": "git",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "create": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "aliases": [
+        "create branch",
+        "new branch",
+        "git branch"
+      ]
+    },
+    {
+      "name": "git_checkout",
+      "description": "Switch branches or restore paths.",
+      "domain": "git",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "ref": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ref"
+        ]
+      }
+    },
+    {
+      "name": "git_merge",
+      "description": "Merge a branch into the current branch.",
+      "domain": "git",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "branch": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "branch"
+        ]
+      }
+    },
+    {
+      "name": "git_blame",
+      "description": "Show line authorship for a file.",
+      "domain": "git",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      }
+    },
+    {
+      "name": "git_stash",
+      "description": "Stash or pop working tree changes.",
+      "domain": "git",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "action"
+        ]
+      }
+    },
+    {
+      "name": "git_remote",
+      "description": "List or add remotes.",
+      "domain": "git",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      }
+    },
+    {
+      "name": "http_get",
+      "description": "Perform an HTTP GET request.",
+      "domain": "web",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "headers": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "url"
+        ]
+      },
+      "aliases": [
+        "HTTP GET",
+        "GET request",
+        "fetch url body",
+        "GET https",
+        "show the body",
+        "http get request",
+        "fetch api health"
+      ]
+    },
+    {
+      "name": "http_post",
+      "description": "Perform an HTTP POST with a JSON body.",
+      "domain": "web",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "body": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "url"
+        ]
+      },
+      "aliases": [
+        "HTTP POST",
+        "POST JSON",
+        "post to api"
+      ]
+    },
+    {
+      "name": "fetch_html",
+      "description": "Download and return raw HTML for a URL.",
+      "domain": "web",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ]
+      }
+    },
+    {
+      "name": "web_search",
+      "description": "Search the public web for a query.",
+      "domain": "web",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "aliases": [
+        "search the web",
+        "google",
+        "web search"
+      ]
+    },
+    {
+      "name": "url_parse",
+      "description": "Parse a URL into components.",
+      "domain": "web",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ]
+      }
+    },
+    {
+      "name": "download_file",
+      "description": "Download a URL to a local path.",
+      "domain": "web",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ]
+      },
+      "aliases": [
+        "download url",
+        "save url to path"
+      ]
+    },
+    {
+      "name": "check_status",
+      "description": "Return HTTP status code for a URL.",
+      "domain": "web",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ]
+      }
+    },
+    {
+      "name": "extract_links",
+      "description": "Extract hyperlinks from an HTML page.",
+      "domain": "web",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ]
+      }
+    },
+    {
+      "name": "rss_fetch",
+      "description": "Fetch and parse an RSS or Atom feed.",
+      "domain": "web",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ]
+      }
+    },
+    {
+      "name": "sitemap_fetch",
+      "description": "Fetch and list URLs from a sitemap.",
+      "domain": "web",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ]
+      }
+    },
+    {
+      "name": "email_send",
+      "description": "Send an email message.",
+      "domain": "email",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "to": {
+            "type": "string"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "to"
+        ]
+      },
+      "aliases": [
+        "send email",
+        "send an email",
+        "email to"
+      ]
+    },
+    {
+      "name": "email_list",
+      "description": "List recent inbox messages.",
+      "domain": "email",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "limit"
+        ]
+      },
+      "aliases": [
+        "inbox messages",
+        "recent emails",
+        "list inbox"
+      ]
+    },
+    {
+      "name": "email_read",
+      "description": "Read a message by id.",
+      "domain": "email",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "email_search",
+      "description": "Search inbox by query.",
+      "domain": "email",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "aliases": [
+        "search email",
+        "search inbox",
+        "search my email"
+      ]
+    },
+    {
+      "name": "email_reply",
+      "description": "Reply to a message.",
+      "domain": "email",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "aliases": [
+        "reply to email",
+        "reply to message"
+      ]
+    },
+    {
+      "name": "email_forward",
+      "description": "Forward a message.",
+      "domain": "email",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "email_draft",
+      "description": "Save a draft email.",
+      "domain": "email",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "to": {
+            "type": "string"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "to"
+        ]
+      }
+    },
+    {
+      "name": "email_labels",
+      "description": "List or apply labels.",
+      "domain": "email",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "email_delete",
+      "description": "Move a message to trash.",
+      "domain": "email",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "email_attach",
+      "description": "Attach a file to a draft.",
+      "domain": "email",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "draft_id": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "draft_id"
+        ]
+      }
+    },
+    {
+      "name": "cal_list",
+      "description": "List upcoming calendar events.",
+      "domain": "calendar",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "days": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "days"
+        ]
+      },
+      "aliases": [
+        "calendar",
+        "upcoming events",
+        "on my calendar",
+        "what's on my calendar"
+      ]
+    },
+    {
+      "name": "cal_create",
+      "description": "Create a calendar event.",
+      "domain": "calendar",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "start": {
+            "type": "string"
+          },
+          "end": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ]
+      },
+      "aliases": [
+        "schedule meeting",
+        "create event",
+        "book meeting",
+        "calendar event"
+      ]
+    },
+    {
+      "name": "cal_update",
+      "description": "Update an existing event.",
+      "domain": "calendar",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "cal_delete",
+      "description": "Delete a calendar event.",
+      "domain": "calendar",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "aliases": [
+        "cancel event",
+        "delete calendar event",
+        "cancel calendar"
+      ]
+    },
+    {
+      "name": "cal_find_free",
+      "description": "Find free time slots.",
+      "domain": "calendar",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "duration_min": {
+            "type": "integer"
+          },
+          "window_days": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "duration_min"
+        ]
+      },
+      "aliases": [
+        "free time",
+        "free slot",
+        "availability"
+      ]
+    },
+    {
+      "name": "cal_invite",
+      "description": "Invite attendees to an event.",
+      "domain": "calendar",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "emails": {
+            "type": "array"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "cal_timezone",
+      "description": "Convert times between timezones.",
+      "domain": "calendar",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "time": {
+            "type": "string"
+          },
+          "from_tz": {
+            "type": "string"
+          },
+          "to_tz": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "cal_reminders",
+      "description": "List reminders for upcoming events.",
+      "domain": "calendar",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "days": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "days"
+        ]
+      }
+    },
+    {
+      "name": "cal_busy",
+      "description": "Show busy blocks for a user.",
+      "domain": "calendar",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "days": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "email"
+        ]
+      }
+    },
+    {
+      "name": "cal_recurring",
+      "description": "Create a recurring event series.",
+      "domain": "calendar",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "rrule": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ]
+      }
+    },
+    {
+      "name": "db_query",
+      "description": "Run a read-only SQL query.",
+      "domain": "db",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "sql": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "sql"
+        ]
+      },
+      "aliases": [
+        "SQL query",
+        "SELECT",
+        "run sql",
+        "database query"
+      ]
+    },
+    {
+      "name": "db_execute",
+      "description": "Execute a SQL statement that may write.",
+      "domain": "db",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "sql": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "sql"
+        ]
+      }
+    },
+    {
+      "name": "db_list_tables",
+      "description": "List tables in the database.",
+      "domain": "db",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      },
+      "aliases": [
+        "list tables",
+        "database tables"
+      ]
+    },
+    {
+      "name": "db_describe",
+      "description": "Describe columns of a table.",
+      "domain": "db",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "table": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "table"
+        ]
+      },
+      "aliases": [
+        "table schema",
+        "describe table",
+        "columns of"
+      ]
+    },
+    {
+      "name": "db_insert",
+      "description": "Insert a row into a table.",
+      "domain": "db",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "table": {
+            "type": "string"
+          },
+          "row": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "table"
+        ]
+      },
+      "aliases": [
+        "insert row",
+        "insert into table"
+      ]
+    },
+    {
+      "name": "db_update",
+      "description": "Update rows matching a filter.",
+      "domain": "db",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "table": {
+            "type": "string"
+          },
+          "set": {
+            "type": "object"
+          },
+          "where": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "table"
+        ]
+      }
+    },
+    {
+      "name": "db_delete",
+      "description": "Delete rows matching a filter.",
+      "domain": "db",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "table": {
+            "type": "string"
+          },
+          "where": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "table"
+        ]
+      }
+    },
+    {
+      "name": "db_backup",
+      "description": "Create a database backup file.",
+      "domain": "db",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      }
+    },
+    {
+      "name": "db_migrate",
+      "description": "Apply pending schema migrations.",
+      "domain": "db",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "db_explain",
+      "description": "Explain the plan for a SQL query.",
+      "domain": "db",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "sql": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "sql"
+        ]
+      }
+    },
+    {
+      "name": "lint_python",
+      "description": "Lint a Python file and return issues.",
+      "domain": "code",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      },
+      "aliases": [
+        "lint",
+        "lint python",
+        "lint the file"
+      ]
+    },
+    {
+      "name": "format_code",
+      "description": "Format a source file in place.",
+      "domain": "code",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      },
+      "aliases": [
+        "format source",
+        "format file",
+        "autoformat"
+      ]
+    },
+    {
+      "name": "run_tests",
+      "description": "Run the project test suite.",
+      "domain": "code",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "pattern": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "pattern"
+        ]
+      },
+      "aliases": [
+        "run pytest",
+        "run tests",
+        "test suite"
+      ]
+    },
+    {
+      "name": "typecheck",
+      "description": "Run a static type checker.",
+      "domain": "code",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      }
+    },
+    {
+      "name": "grep_code",
+      "description": "Search source files for a regex.",
+      "domain": "code",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "pattern": {
+            "type": "string"
+          },
+          "root": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "pattern"
+        ]
+      },
+      "aliases": [
+        "search codebase",
+        "grep source",
+        "search source files"
+      ]
+    },
+    {
+      "name": "ast_parse",
+      "description": "Parse a source file into an AST summary.",
+      "domain": "code",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      }
+    },
+    {
+      "name": "deps_list",
+      "description": "List declared package dependencies.",
+      "domain": "code",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "build_project",
+      "description": "Build the project artifacts.",
+      "domain": "code",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "target"
+        ]
+      }
+    },
+    {
+      "name": "coverage_report",
+      "description": "Generate a test coverage report.",
+      "domain": "code",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "symbol_find",
+      "description": "Find definitions of a symbol.",
+      "domain": "code",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "aliases": [
+        "find symbol",
+        "find definition",
+        "symbol definition"
+      ]
+    },
+    {
+      "name": "run_command",
+      "description": "Run a shell command and capture output.",
+      "domain": "shell",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "command": {
+            "type": "string"
+          },
+          "cwd": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "command"
+        ]
+      },
+      "aliases": [
+        "run shell",
+        "shell command",
+        "run ls",
+        "execute command",
+        "ls -la",
+        "shell ls",
+        "project directory command"
+      ]
+    },
+    {
+      "name": "env_get",
+      "description": "Get an environment variable.",
+      "domain": "shell",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "aliases": [
+        "environment variable",
+        "env var",
+        "getenv"
+      ]
+    },
+    {
+      "name": "env_set",
+      "description": "Set an environment variable for the session.",
+      "domain": "shell",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      }
+    },
+    {
+      "name": "which_bin",
+      "description": "Locate an executable on PATH.",
+      "domain": "shell",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      }
+    },
+    {
+      "name": "process_list",
+      "description": "List running processes.",
+      "domain": "shell",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "filter": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "filter"
+        ]
+      }
+    },
+    {
+      "name": "kill_process",
+      "description": "Send a signal to a process.",
+      "domain": "shell",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "pid": {
+            "type": "integer"
+          },
+          "signal": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "pid"
+        ]
+      }
+    },
+    {
+      "name": "disk_usage",
+      "description": "Report disk usage for a path.",
+      "domain": "shell",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      },
+      "aliases": [
+        "disk space",
+        "disk usage",
+        "how much disk"
+      ]
+    },
+    {
+      "name": "sys_info",
+      "description": "Return OS and CPU summary.",
+      "domain": "shell",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "tail_log",
+      "description": "Tail the end of a log file.",
+      "domain": "shell",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "lines": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      },
+      "aliases": [
+        "tail log",
+        "last lines of log",
+        "tail the last"
+      ]
+    },
+    {
+      "name": "cron_list",
+      "description": "List scheduled cron jobs.",
+      "domain": "shell",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "weather_now",
+      "description": "Current weather for a location.",
+      "domain": "weather",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "location": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "location"
+        ]
+      },
+      "aliases": [
+        "current weather",
+        "weather right now",
+        "weather in"
+      ]
+    },
+    {
+      "name": "weather_forecast",
+      "description": "Multi-day forecast for a location.",
+      "domain": "weather",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "location": {
+            "type": "string"
+          },
+          "days": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "location"
+        ]
+      },
+      "aliases": [
+        "forecast",
+        "5 day forecast",
+        "multi-day forecast"
+      ]
+    },
+    {
+      "name": "weather_alerts",
+      "description": "Active weather alerts for a region.",
+      "domain": "weather",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "region": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "region"
+        ]
+      }
+    },
+    {
+      "name": "weather_history",
+      "description": "Historical weather for a date.",
+      "domain": "weather",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "location": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "location"
+        ]
+      }
+    },
+    {
+      "name": "air_quality",
+      "description": "Air quality index for a location.",
+      "domain": "weather",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "location": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "location"
+        ]
+      }
+    },
+    {
+      "name": "uv_index",
+      "description": "UV index for a location.",
+      "domain": "weather",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "location": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "location"
+        ]
+      }
+    },
+    {
+      "name": "tide_times",
+      "description": "Tide times for a coastal location.",
+      "domain": "weather",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "location": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "location"
+        ]
+      }
+    },
+    {
+      "name": "sunrise_sunset",
+      "description": "Sunrise and sunset times.",
+      "domain": "weather",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "location": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "location"
+        ]
+      }
+    },
+    {
+      "name": "radar_map",
+      "description": "Return a weather radar map URL.",
+      "domain": "weather",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "location": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "location"
+        ]
+      }
+    },
+    {
+      "name": "climate_normals",
+      "description": "Long-term climate normals for a place.",
+      "domain": "weather",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "location": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "location"
+        ]
+      }
+    },
+    {
+      "name": "calc_eval",
+      "description": "Evaluate a math expression.",
+      "domain": "math",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "expression": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "expression"
+        ]
+      },
+      "aliases": [
+        "evaluate expression",
+        "math expression",
+        "calculate"
+      ]
+    },
+    {
+      "name": "unit_convert",
+      "description": "Convert between units.",
+      "domain": "math",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number"
+          },
+          "from_unit": {
+            "type": "string"
+          },
+          "to_unit": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      },
+      "aliases": [
+        "convert units",
+        "kilometers to miles",
+        "unit conversion"
+      ]
+    },
+    {
+      "name": "stats_summary",
+      "description": "Mean, median, and std of a number list.",
+      "domain": "math",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "values": {
+            "type": "array"
+          }
+        },
+        "required": [
+          "values"
+        ]
+      }
+    },
+    {
+      "name": "matrix_multiply",
+      "description": "Multiply two matrices.",
+      "domain": "math",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "a": {
+            "type": "array"
+          },
+          "b": {
+            "type": "array"
+          }
+        },
+        "required": [
+          "a"
+        ]
+      }
+    },
+    {
+      "name": "solve_linear",
+      "description": "Solve a linear system Ax=b.",
+      "domain": "math",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "a": {
+            "type": "array"
+          },
+          "b": {
+            "type": "array"
+          }
+        },
+        "required": [
+          "a"
+        ]
+      }
+    },
+    {
+      "name": "random_sample",
+      "description": "Sample random numbers.",
+      "domain": "math",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "n": {
+            "type": "integer"
+          },
+          "dist": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "n"
+        ]
+      }
+    },
+    {
+      "name": "currency_convert",
+      "description": "Convert currency amounts.",
+      "domain": "math",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "amount": {
+            "type": "number"
+          },
+          "from_ccy": {
+            "type": "string"
+          },
+          "to_ccy": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "amount"
+        ]
+      }
+    },
+    {
+      "name": "percent_change",
+      "description": "Compute percent change.",
+      "domain": "math",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "old": {
+            "type": "number"
+          },
+          "new": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "old"
+        ]
+      }
+    },
+    {
+      "name": "round_number",
+      "description": "Round a number to places.",
+      "domain": "math",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number"
+          },
+          "places": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+    },
+    {
+      "name": "prime_check",
+      "description": "Check whether an integer is prime.",
+      "domain": "math",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "n": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "n"
+        ]
+      }
+    },
+    {
+      "name": "doc_search",
+      "description": "Search documentation for a query.",
+      "domain": "docs",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "aliases": [
+        "search docs",
+        "search documentation",
+        "documentation"
+      ]
+    },
+    {
+      "name": "doc_open",
+      "description": "Open a documentation page by id.",
+      "domain": "docs",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "doc_summarize",
+      "description": "Summarize a documentation page.",
+      "domain": "docs",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "doc_toc",
+      "description": "Return the table of contents for a manual.",
+      "domain": "docs",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "manual": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "manual"
+        ]
+      }
+    },
+    {
+      "name": "doc_examples",
+      "description": "Find code examples for an API.",
+      "domain": "docs",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "api": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "api"
+        ]
+      }
+    },
+    {
+      "name": "doc_changelog",
+      "description": "Show changelog entries for a package.",
+      "domain": "docs",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "package": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "package"
+        ]
+      }
+    },
+    {
+      "name": "doc_compare",
+      "description": "Compare two API versions.",
+      "domain": "docs",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "api": {
+            "type": "string"
+          },
+          "v1": {
+            "type": "string"
+          },
+          "v2": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "api"
+        ]
+      }
+    },
+    {
+      "name": "doc_glossary",
+      "description": "Look up a term in the glossary.",
+      "domain": "docs",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "term": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "term"
+        ]
+      }
+    },
+    {
+      "name": "doc_related",
+      "description": "List related docs for a page.",
+      "domain": "docs",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "doc_bookmark",
+      "description": "Bookmark a documentation page.",
+      "domain": "docs",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "ticket_list",
+      "description": "List open support tickets.",
+      "domain": "tickets",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "limit"
+        ]
+      },
+      "aliases": [
+        "open tickets",
+        "list tickets"
+      ]
+    },
+    {
+      "name": "ticket_create",
+      "description": "Create a support ticket.",
+      "domain": "tickets",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ]
+      },
+      "aliases": [
+        "create ticket",
+        "support ticket",
+        "open ticket"
+      ]
+    },
+    {
+      "name": "ticket_update",
+      "description": "Update ticket fields.",
+      "domain": "tickets",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "ticket_comment",
+      "description": "Add a comment to a ticket.",
+      "domain": "tickets",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "ticket_assign",
+      "description": "Assign a ticket to a user.",
+      "domain": "tickets",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "assignee": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "aliases": [
+        "assign ticket",
+        "assign to"
+      ]
+    },
+    {
+      "name": "ticket_search",
+      "description": "Search tickets by text.",
+      "domain": "tickets",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "ticket_priority",
+      "description": "Set ticket priority.",
+      "domain": "tickets",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "priority": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "ticket_close",
+      "description": "Close a ticket.",
+      "domain": "tickets",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "ticket_link",
+      "description": "Link two related tickets.",
+      "domain": "tickets",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "a": {
+            "type": "string"
+          },
+          "b": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "a"
+        ]
+      }
+    },
+    {
+      "name": "ticket_stats",
+      "description": "Aggregate ticket counts by status.",
+      "domain": "tickets",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      },
+      "aliases": [
+        "ticket counts",
+        "ticket statuses"
+      ]
+    }
+  ]
+}

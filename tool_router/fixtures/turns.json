@@ -1,0 +1,286 @@
+{
+  "turns": [
+    {
+      "id": "t01",
+      "user": "Read the README.md file in the project root.",
+      "gold": [
+        "read_file"
+      ]
+    },
+    {
+      "id": "t02",
+      "user": "Write a hello world string into notes.txt.",
+      "gold": [
+        "write_file"
+      ]
+    },
+    {
+      "id": "t03",
+      "user": "List everything under the src directory.",
+      "gold": [
+        "list_dir"
+      ]
+    },
+    {
+      "id": "t04",
+      "user": "Show me the current git status.",
+      "gold": [
+        "git_status"
+      ]
+    },
+    {
+      "id": "t05",
+      "user": "What changed in the working tree?",
+      "gold": [
+        "git_diff"
+      ]
+    },
+    {
+      "id": "t06",
+      "user": "Commit these changes with message fix typo.",
+      "gold": [
+        "git_commit"
+      ]
+    },
+    {
+      "id": "t07",
+      "user": "Search the web for rust async runtimes.",
+      "gold": [
+        "web_search"
+      ]
+    },
+    {
+      "id": "t08",
+      "user": "GET https://example.com/api/health and show the body.",
+      "gold": [
+        "http_get"
+      ]
+    },
+    {
+      "id": "t09",
+      "user": "Download https://example.com/data.csv to /tmp/data.csv.",
+      "gold": [
+        "download_file"
+      ]
+    },
+    {
+      "id": "t10",
+      "user": "Send an email to alex@example.com about the launch.",
+      "gold": [
+        "email_send"
+      ]
+    },
+    {
+      "id": "t11",
+      "user": "Show my five most recent inbox messages.",
+      "gold": [
+        "email_list"
+      ]
+    },
+    {
+      "id": "t12",
+      "user": "Search my email for invoices from last month.",
+      "gold": [
+        "email_search"
+      ]
+    },
+    {
+      "id": "t13",
+      "user": "What is on my calendar for the next seven days?",
+      "gold": [
+        "cal_list"
+      ]
+    },
+    {
+      "id": "t14",
+      "user": "Schedule a meeting titled sync tomorrow at 10am for one hour.",
+      "gold": [
+        "cal_create"
+      ]
+    },
+    {
+      "id": "t15",
+      "user": "Find a free 30 minute slot this week.",
+      "gold": [
+        "cal_find_free"
+      ]
+    },
+    {
+      "id": "t16",
+      "user": "Run SELECT count(*) FROM users on the database.",
+      "gold": [
+        "db_query"
+      ]
+    },
+    {
+      "id": "t17",
+      "user": "List all tables in the database.",
+      "gold": [
+        "db_list_tables"
+      ]
+    },
+    {
+      "id": "t18",
+      "user": "Describe the schema of the orders table.",
+      "gold": [
+        "db_describe"
+      ]
+    },
+    {
+      "id": "t19",
+      "user": "Lint the file tool_router/router.py.",
+      "gold": [
+        "lint_python"
+      ]
+    },
+    {
+      "id": "t20",
+      "user": "Run the pytest suite matching test_router.",
+      "gold": [
+        "run_tests"
+      ]
+    },
+    {
+      "id": "t21",
+      "user": "Search the codebase for the symbol RouterConfig.",
+      "gold": [
+        "grep_code",
+        "symbol_find"
+      ]
+    },
+    {
+      "id": "t22",
+      "user": "Run ls -la in the project directory.",
+      "gold": [
+        "run_command"
+      ]
+    },
+    {
+      "id": "t23",
+      "user": "What is the value of the HOME environment variable?",
+      "gold": [
+        "env_get"
+      ]
+    },
+    {
+      "id": "t24",
+      "user": "How much disk space is used under /var/log?",
+      "gold": [
+        "disk_usage"
+      ]
+    },
+    {
+      "id": "t25",
+      "user": "What is the weather in San Francisco right now?",
+      "gold": [
+        "weather_now"
+      ]
+    },
+    {
+      "id": "t26",
+      "user": "Give me a 5 day forecast for Seattle.",
+      "gold": [
+        "weather_forecast"
+      ]
+    },
+    {
+      "id": "t27",
+      "user": "Convert 100 kilometers to miles.",
+      "gold": [
+        "unit_convert"
+      ]
+    },
+    {
+      "id": "t28",
+      "user": "Evaluate the expression (3 + 5) * 2 ** 4.",
+      "gold": [
+        "calc_eval"
+      ]
+    },
+    {
+      "id": "t29",
+      "user": "Search the docs for how to configure logging.",
+      "gold": [
+        "doc_search"
+      ]
+    },
+    {
+      "id": "t30",
+      "user": "Create a support ticket titled login fails on mobile.",
+      "gold": [
+        "ticket_create"
+      ]
+    },
+    {
+      "id": "t31",
+      "user": "Assign ticket T-442 to jordan.",
+      "gold": [
+        "ticket_assign"
+      ]
+    },
+    {
+      "id": "t32",
+      "user": "Show open tickets and their statuses.",
+      "gold": [
+        "ticket_list",
+        "ticket_stats"
+      ]
+    },
+    {
+      "id": "t33",
+      "user": "Delete the temporary file /tmp/scratch.bin.",
+      "gold": [
+        "delete_file"
+      ]
+    },
+    {
+      "id": "t34",
+      "user": "Create a new git branch named feature/router.",
+      "gold": [
+        "git_branch"
+      ]
+    },
+    {
+      "id": "t35",
+      "user": "Post JSON to https://api.example.com/v1/items.",
+      "gold": [
+        "http_post"
+      ]
+    },
+    {
+      "id": "t36",
+      "user": "Reply to email message m-99 with thanks.",
+      "gold": [
+        "email_reply"
+      ]
+    },
+    {
+      "id": "t37",
+      "user": "Cancel calendar event evt-12.",
+      "gold": [
+        "cal_delete"
+      ]
+    },
+    {
+      "id": "t38",
+      "user": "Insert a row into the products table.",
+      "gold": [
+        "db_insert"
+      ]
+    },
+    {
+      "id": "t39",
+      "user": "Format the source file main.py in place.",
+      "gold": [
+        "format_code"
+      ]
+    },
+    {
+      "id": "t40",
+      "user": "Tail the last 50 lines of /var/log/app.log.",
+      "gold": [
+        "tail_log"
+      ]
+    }
+  ]
+}

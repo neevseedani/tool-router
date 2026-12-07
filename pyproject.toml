@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tool-router"
+version = "0.1.0"
+description = "Select which tools to expose per agent turn to cut prompt tokens."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = ["numpy>=1.24"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+tool-router-eval = "tool_router.eval:main"
+
+[tool.setuptools]
+packages = ["tool_router"]
+
+[tool.setuptools.package-data]
+tool_router = ["fixtures/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
